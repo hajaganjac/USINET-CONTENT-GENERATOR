@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USINet Content Generator</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+    <!-- ================= PAGE HEADER ================= -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <span class="logo" aria-hidden="true">✨</span>
+                <hgroup>
+                    <h1>Content<span class="accent"> Hub</span></h1>
+                    <p class="subtitle">USINet Event Marketing</p>
+                </hgroup>
+            </div>
+
+            <!-- Tells you whether the Gemini API is connected (set by script.js) -->
+            <p class="status-badge offline" id="statusBadge">
+                <span class="pulse" aria-hidden="true"></span>
+                <span id="statusText">Demo Mode • No API key</span>
+            </p>
+        </div>
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- ================= INPUT: form + style picker side by side ================= -->
+        <div class="input-layout">
+
+            <!-- ----- The event form ----- -->
+            <section class="form-section">
+                <header class="form-header">
+                    <h2>Event Details</h2>
+                    <p>Fill in your event info to generate a LinkedIn post and event poster.</p>
+                </header>
+
+                <form id="eventForm" class="form">
+                    <p class="form-group">
+                        <label for="eventName">Event Name *</label>
+                        <input type="text" id="eventName" placeholder="e.g. Alumni Tech Mixer 2026" required>
+                    </p>
+
+                    <div class="form-row">
+                        <p class="form-group">
+                            <label for="eventDate">Date *</label>
+                            <input type="date" id="eventDate" required>
+                        </p>
+                        <p class="form-group">
+                            <label for="eventTime">Time *</label>
+                            <input type="time" id="eventTime" required>
+                        </p>
+                    </div>
+
+                    <p class="form-group">
+                        <label for="eventLocation">Location *</label>
+                        <input type="text" id="eventLocation" placeholder="e.g. Amsterdam Convention Center" required>
+                    </p>
+
+                    <p class="form-group">
+                        <label for="eventDescription">Description *</label>
+                        <textarea id="eventDescription" rows="4" placeholder="What is this event about?" required></textarea>
+                    </p>
+
+                    <p class="form-group">
+                        <label for="eventAudience">Target Audience *</label>
+                        <input type="text" id="eventAudience" placeholder="e.g. Tech alumni, ICT graduates, Software engineers" required>
+                    </p>
+
+                    <p class="form-group">
+                        <label for="eventSpeaker">Speaker (Optional)</label>
+                        <input type="text" id="eventSpeaker" placeholder="e.g. Jane Doe, Senior Engineer">
+                    </p>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Generate Content</button>
+                </form>
+            </section>
+
+            <!-- ----- The poster style picker (cards built by script.js) ----- -->
+            <section class="styles-section">
+                <header class="styles-header">
+                    <h3>Choose Poster Style</h3>
+                    <p>15 unique templates to match your event vibe</p>
+                </header>
+
+                <div class="styles-grid" id="stylesGrid"><!-- style cards added by script.js --></div>
+            </section>
+
+        </div>
+
+
+        <!-- ================= LOADING SCREEN ================= -->
+        <section class="state-container loading-state" id="loadingState" style="display: none;">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Creating your content...</p>
+        </section>
+
+
+        <!-- ================= ERROR SCREEN ================= -->
+        <section class="state-container error-state" id="errorState" style="display: none;">
+            <p class="error-icon" aria-hidden="true">⚠️</p>
+            <p id="errorMessage"></p>
+            <button class="retry-btn" id="retryBtn">Try Again</button>
+        </section>
+
+
+        <!-- ================= RESULT SCREEN ================= -->
+        <section class="state-container success-state" id="successState" style="display: none;">
+            <header class="success-header">
+                <hgroup>
+                    <h2>Your Content Is Ready</h2>
+                    <p>Download, copy, and share across your channels</p>
+                </hgroup>
+                <button class="create-new-btn" id="createNewBtn">Create New</button>
+            </header>
+
+            <div class="success-content">
+
+                <!-- ----- Poster preview (filled by script.js) ----- -->
+                <section class="poster-section">
+                    <h3>Event Poster</h3>
+                    <figure id="posterContainer" class="poster-container"><!-- poster added by script.js --></figure>
+                    <button class="download-btn" id="downloadBtn">📥 Download Poster (PNG)</button>
+                </section>
+
+                <!-- ----- Generated LinkedIn post ----- -->
+                <section class="linkedin-section">
+                    <h3>📱 LinkedIn Post</h3>
+
+                    <article class="linkedin-content">
+                        <p id="linkedinHook" class="linkedin-hook"></p>
+                        <p id="linkedinBody" class="linkedin-body"></p>
+                        <p id="linkedinCta" class="linkedin-cta"></p>
+                        <ul id="hashtags" class="hashtags"><!-- hashtags added by script.js --></ul>
+                    </article>
+
+                    <p class="char-count"><output id="charCount">0</output>/3000</p>
+
+                    <footer class="linkedin-actions">
+                        <button class="copy-btn" id="copyBtn">Copy Post</button>
+                        <button class="regenerate-btn" id="regenerateBtn">Regenerate</button>
+                    </footer>
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js?v=4"></script>
+</body>
+</html>
